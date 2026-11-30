@@ -566,21 +566,21 @@
       padding: 0;
     }
 
-    body {
-      font-family: 'Inter', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
-      color: var(--text-primary);
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      background-color: #05070c;
-      background-image:
-          linear-gradient(180deg, rgba(5, 7, 12, 0.30) 0%, rgba(8, 11, 18, 0.38) 50%, rgba(5, 7, 12, 0.48) 100%),
-          url('https://na.cx/i/pGK1VCg.jpg');
-      background-size: cover;
-      background-position: center;
-      background-attachment: fixed;
-      line-height: 1.5;
-    }
+body {
+    font-family: 'Inter', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+    color: var(--text-primary);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background-color: #05070c;
+    background-image:
+        linear-gradient(180deg, rgba(5, 7, 12, 0.50) 0%, rgba(8, 11, 18, 0.60) 50%, rgba(5, 7, 12, 0.70) 100%),
+        url('https://na.cx/i/pGK1VCg.jpg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    line-height: 1.5;
+}
 
     /* Top Logo Header */
     .site-header {
@@ -1044,7 +1044,50 @@
     .disclaimer-notice { margin-bottom: 0; padding: 16px 0 0; }
 
     @media (max-width: 680px) {
-      body { background-attachment: scroll; }
+      body {
+        background: #05070c;
+        isolation: isolate;
+      }
+
+      body::before,
+      body::after {
+        content: "";
+        position: fixed;
+        inset: 0;
+        z-index: -1;
+        pointer-events: none;
+        background-repeat: repeat;
+        animation: mobile-star-twinkle 5s ease-in-out infinite alternate;
+      }
+
+      body::before {
+        background-size: 213px 283px;
+        background-image:
+          radial-gradient(circle at 18px 39px, #e3edff 0.7px, transparent 1.7px),
+          radial-gradient(circle at 145px 17px, #a6bce8 0.5px, transparent 1.4px),
+          radial-gradient(circle at 83px 108px, #f3f6ff 0.8px, transparent 2.2px),
+          radial-gradient(circle at 199px 143px, #a6bce8 0.6px, transparent 1.5px),
+          radial-gradient(circle at 44px 224px, #e3edff 0.6px, transparent 1.7px),
+          radial-gradient(circle at 166px 256px, #a6bce8 0.5px, transparent 1.5px);
+      }
+
+      body::after {
+        background-size: 271px 327px;
+        background-image:
+          radial-gradient(circle at 87px 34px, #a6bce8 0.5px, transparent 1.5px),
+          radial-gradient(circle at 234px 72px, #f3f6ff 0.8px, transparent 2.4px),
+          radial-gradient(circle at 31px 157px, #e3edff 0.6px, transparent 1.6px),
+          radial-gradient(circle at 150px 193px, #a6bce8 0.6px, transparent 1.5px),
+          radial-gradient(circle at 251px 247px, #e3edff 0.7px, transparent 1.9px),
+          radial-gradient(circle at 102px 298px, #e3edff 0.5px, transparent 1.5px);
+        animation-duration: 7s;
+        animation-delay: -4s;
+      }
+
+      @keyframes mobile-star-twinkle {
+        from { opacity: 0.28; }
+        to { opacity: 0.82; }
+      }
       .site-header { padding: 22px 16px 12px; }
       .container { padding: 0 12px; }
       .directory-panel { backdrop-filter: none; }
@@ -1081,6 +1124,10 @@
 
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { transition: none !important; }
+      body::before, body::after {
+        animation: none;
+        opacity: 0.55;
+      }
     }
   </style>
 </head>
