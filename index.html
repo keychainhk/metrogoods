@@ -3,19 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Metrogoods &amp; Keychain Hong Kong | 香港本地設計紀念品 | Hong Kong Local Design Souvenir</title>
-  <meta name="description" content="始於2017，香港本地設計品牌。尋找 Metrogoods 及 Keychain Hong Kong 位於港島、九龍、新界及香港國際機場的紀念品銷售點。 Locally designed souvenir since 2017. Find Hong Kong souvenir shops and addresses.">
+  <title>Metrogoods &amp; Keychain Hong Kong | 香港本地設計紀念品 | Hong Kong Local Design Souvenirs</title>
+  <meta name="description" content="Locally-designed souvenirs since 2017. Find Hong Kong souvenir shops and addresses. 始於2017，香港本地設計品牌。尋找 Metrogoods 及香港匙扣 Keychain Hong Kong 位於港島、九龍、新界及香港國際機場的紀念品銷售點。">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Metrogoods &amp; Keychain Hong Kong | 香港本地設計紀念品 | Hong Kong Local Design Souvenir">
-  <meta property="og:description" content="始於2017，香港本地設計品牌。尋找 Metrogoods 及 Keychain Hong Kong 位於港島、九龍、新界及香港國際機場的紀念品銷售點。 Locally designed souvenir since 2017. Find Hong Kong souvenir shops and addresses.">
+  <meta property="og:title" content="Metrogoods &amp; Keychain Hong Kong | 香港本地設計紀念品 | Hong Kong Local Design Souvenirs">
+  <meta property="og:description" content="Locally-designed souvenirs since 2017. Find Hong Kong souvenir shops and addresses. 始於2017，香港本地設計品牌。尋找 Metrogoods 及香港匙扣 Keychain Hong Kong 位於港島、九龍、新界及香港國際機場的紀念品銷售點。">
   <meta property="og:locale" content="zh_HK">
   <meta property="og:locale:alternate" content="en_HK">
   <script type="application/ld+json" id="directoryData">
 {
   "@context": "https://schema.org",
   "@type": "CollectionPage",
-  "name": "Metrogoods &amp; Keychain Hong Kong | 香港本地設計紀念品 | Hong Kong Local Design Souvenir",
-  "description": "始於2017，香港本地設計品牌。尋找 Metrogoods 及 Keychain Hong Kong 位於港島、九龍、新界及香港國際機場的紀念品銷售點。 Locally designed souvenir since 2017. Find Hong Kong souvenir shops and addresses.",
+  "name": "Metrogoods &amp; Keychain Hong Kong | 香港本地設計紀念品 | Hong Kong Local Design Souvenirs",
+  "description": "Locally-designed souvenirs since 2017. Find Hong Kong souvenir shops and addresses. 始於2017，香港本地設計品牌。尋找 Metrogoods 及香港匙扣 Keychain Hong Kong 位於港島、九龍、新界及香港國際機場的紀念品銷售點。",
   "inLanguage": [
     "zh-HK",
     "en-HK"
@@ -612,6 +612,19 @@ body {
       text-align: center;
     }
 
+    .site-footer {
+      position: sticky;
+      bottom: 0;
+      z-index: 10;
+      transition: opacity 0.2s ease, visibility 0s;
+    }
+    .site-footer.is-scroll-hidden:not(:focus-within) {
+      opacity: 0;
+      pointer-events: none;
+      visibility: hidden;
+      transition-delay: 0s, 0.2s;
+    }
+
     .social-section, .social-buttons {
       display: flex;
       align-items: center;
@@ -1092,18 +1105,6 @@ body {
       .container { padding: 0 12px; }
       .directory-panel { backdrop-filter: none; }
       .search-input, .district-select { font-size: 1rem; }
-      .site-footer {
-        position: sticky;
-        bottom: 0;
-        z-index: 10;
-        transition: opacity 0.2s ease, visibility 0s;
-      }
-      .site-footer.is-scroll-hidden:not(:focus-within) {
-        opacity: 0;
-        pointer-events: none;
-        visibility: hidden;
-        transition-delay: 0s, 0.2s;
-      }
       .social-section { flex-direction: column; gap: 4px; }
       .social-buttons {
         display: grid;
@@ -1129,6 +1130,76 @@ body {
         opacity: 0.55;
       }
     }
+
+    .about-us {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 0.92fr);
+      align-items: center;
+      gap: clamp(26px, 5vw, 64px);
+      background: linear-gradient(125deg, #2e1740, #1b2040 60%, #103438);
+      border: 1px solid #65507a;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+      margin-bottom: 20px;
+      padding: clamp(24px, 4.8vw, 56px);
+    }
+
+    .about-copy h2 {
+      font-size: clamp(1.75rem, 3.8vw, 2.9rem);
+      line-height: 1.15;
+      margin-bottom: 20px;
+    }
+
+    .about-copy h2 span {
+      display: block;
+      margin-top: 8px;
+      color: #ffd36a;
+      font-size: 0.6em;
+    }
+
+    .about-copy p {
+      max-width: 52ch;
+      color: #f3edf8;
+      line-height: 1.75;
+    }
+
+    .about-copy p + p { margin-top: 14px; }
+
+    .about-gallery {
+      width: 100%;
+      max-width: 370px;
+      justify-self: center;
+    }
+
+    .about-photos {
+      aspect-ratio: 1;
+      overflow: hidden;
+      border-radius: var(--radius-md);
+      background: #fff;
+      touch-action: pan-y pinch-zoom;
+      cursor: grab;
+      user-select: none;
+    }
+
+    .about-photos:active { cursor: grabbing; }
+    .about-photos:focus-visible { outline: 2px solid #ffd36a; outline-offset: 3px; }
+
+    .about-photos img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .about-photos img[hidden] { display: none; }
+
+    @media (max-width: 680px) {
+      .about-us {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 22px;
+        padding: 22px;
+      }
+    }
   </style>
 </head>
 <body>
@@ -1141,14 +1212,40 @@ body {
     </div>
 
     <div class="page-title-group">
-      <h1>香港設計紀念品銷售點 <span lang="en-HK">Sales Locations of Our Locally-designed Souvenirs</span></h1>
-      <p>尋找 Metrogoods 及 Keychain Hong Kong 位於港島、九龍、新界及香港國際機場的紀念品銷售點。</p>
-      <p lang="en-HK">Find Metrogoods and Keychain Hong Kong's sales locations on Hong Kong Island, in Kowloon and the New Territories, and at Hong Kong International Airport.</p>
+      <h1>香港設計紀念品 ‧ 始於2017<span lang="en-HK">Hong Kong Locally-designed Souvenirs since 2017</span></h1>
+      
     </div>
   </header>
 
-  <!-- Interactive Sales Locations Directory -->
   <main class="container">
+    <section class="about-us" id="about-us" aria-labelledby="aboutHeading">
+      <div class="about-copy">
+        <h2 id="aboutHeading"><span lang="en-HK">認識我們 About Us</span></h2>
+        <p>香港匙扣 Keychain Hong Kong 與 Metrogoods 自 2017 年以來專注於製作獨特的香港紀念品。我們從地鐵馬賽克磚、街頭路牌及城市地標中汲取靈感，使每一款產品都展現香港的獨特魅力，讓遊客和居民保存對這個城市的美好印象。</p>
+        <p lang="en-HK">Keychain Hong Kong and Metrogoods have been creating unique Hong Kong souvenirs since 2017. Inspired by the city's iconic features — such as mosaic tiles of the stations, street signs, and landmarks — our products capture the charm of Hong Kong and allow visitors and residents to cherish their experiences.
+</p>
+      </div>
+      <div class="about-gallery" role="group" aria-label="產品相片 · Product photos">
+        <div class="about-photos" tabindex="0" role="group"
+             aria-label="左右滑動或按方向鍵切換相片 · Swipe or use arrow keys to change photos">
+          <img src="img/aboutus5.png" width="800" height="800" lang="en-HK" alt="Colourful mosaic-tile keychains featuring Hong Kong neighbourhood names" decoding="async">
+          <img src="img/aboutus4.png" width="800" height="800" lang="en-HK" alt="Postage-stamp magnets featuring Hong Kong landmarks and CUHK’s University Mall" decoding="async" hidden loading="lazy">
+          <img src="img/aboutus3.png" width="800" height="800" lang="en-HK" alt="Hong Kong road-sign souvenirs with colourful brick details" decoding="async" hidden loading="lazy">
+          <img src="img/aboutus2.png" width="800" height="800" lang="en-HK" alt="Three packaged keychains inspired by Hong Kong transport signs" decoding="async" hidden loading="lazy">
+          <img src="img/aboutus1.png" width="800" height="800" lang="en-HK" alt="Yau Ma Tei station tile keychain with red and blue stripes" decoding="async" hidden loading="lazy">
+        </div>
+      </div>
+    </section>
+
+  <header class="site-header">
+    <div class="page-title-group">
+      <h1>尋找我們產品的銷售點<span lang="en-HK">Find Sales Locations of Our Locally-designed Souvenirs</span></h1>
+      <p>尋找 Metrogoods 及香港匙扣 Keychain Hong Kong 位於港島、九龍、新界及香港國際機場的紀念品銷售點。</p>
+      <p lang="en-HK">Find Metrogoods and Keychain Hong Kong's sales locations on Hong Kong Island, in Kowloon and the New Territories, and at Hong Kong International Airport.</p>
+    </div>
+</header>
+
+    <!-- Interactive Sales Locations Directory -->
     <section class="directory-panel" aria-labelledby="directoryHeading">
       <h2 class="directory-heading" id="directoryHeading">銷售點及地址 <span lang="en-HK">Shops &amp; Addresses</span></h2>
       <div class="controls-bar" id="controls" hidden>
@@ -1828,14 +1925,14 @@ body {
 
         <a class="social-btn btn-whatsapp" href="https://wa.me/85295399243" target="_blank" rel="noopener noreferrer">
           <svg viewBox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2m5.82 14.01c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.17-4.94-4.36-.14-.19-1.18-1.57-1.18-3 0-1.43.75-2.13 1.02-2.42.27-.29.59-.36.78-.36.2 0 .39 0 .56.01.18.01.42-.07.66.5.24.59.83 2.02.9 2.17.07.14.12.31.02.5-.1.19-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.13.59.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.3 1.41.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.39-.24.65-.14.27.1 1.69.8 1.98.94.29.14.48.22.55.34.07.12.07.69-.17 1.37Z"/></svg>
-          合作／查詢
+          查詢 ‧ 訂製 ‧ 合作
         </a>
       </div>
     </div>
   </footer>
 
   <script>
-    const mobileFooter = document.getElementById('socialFooter');
+    const socialFooter = document.getElementById('socialFooter');
     const mobileViewport = window.matchMedia('(max-width: 680px)');
 
     function getScrollPosition() {
@@ -1847,22 +1944,21 @@ body {
     let lastScrollPosition = getScrollPosition();
 
     window.addEventListener('scroll', () => {
-      if (!mobileViewport.matches) return;
-
       const scrollPosition = getScrollPosition();
       if (scrollPosition === lastScrollPosition) return;
 
-      mobileFooter.classList.toggle('is-scroll-hidden', scrollPosition > lastScrollPosition);
+      const scrollingDown = scrollPosition > lastScrollPosition;
+      socialFooter.classList.toggle('is-scroll-hidden', scrollingDown);
       lastScrollPosition = scrollPosition;
     }, { passive: true });
 
-    function resetMobileFooter() {
+    function resetSocialFooter() {
       lastScrollPosition = getScrollPosition();
-      mobileFooter.classList.remove('is-scroll-hidden');
+      socialFooter.classList.remove('is-scroll-hidden');
     }
 
-    mobileViewport.addEventListener('change', resetMobileFooter);
-    window.addEventListener('pageshow', resetMobileFooter);
+    mobileViewport.addEventListener('change', resetSocialFooter);
+    window.addEventListener('pageshow', resetSocialFooter);
 
     // RFC-4180 compliant CSV parser supporting quoted fields with commas
     function parseCSV(text) {
@@ -2091,6 +2187,65 @@ body {
     }
 
     refreshLocations();
+  </script>
+
+  <script>
+    (() => {
+      const gallery = document.querySelector('.about-photos');
+      const photos = gallery.querySelectorAll('img');
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+      let index = 0;
+      let timer;
+      let gesture;
+
+      function showPhoto(offset) {
+        photos[index].hidden = true;
+        index = (index + offset + photos.length) % photos.length;
+        photos[index].hidden = false;
+      }
+
+      function updateTimer() {
+        window.clearInterval(timer);
+        if (!gesture && !reducedMotion.matches && !document.hidden) {
+          timer = window.setInterval(() => showPhoto(1), 5500);
+        }
+      }
+
+      function endGesture(event) {
+        if (gesture?.id !== event.pointerId) return;
+
+        const dx = event.clientX - gesture.x;
+        const dy = event.clientY - gesture.y;
+        gesture = undefined;
+        if (event.type === 'pointerup' && Math.abs(dx) >= 40 && Math.abs(dx) > Math.abs(dy)) {
+          showPhoto(dx < 0 ? 1 : -1);
+        }
+        updateTimer();
+      }
+
+      gallery.addEventListener('dragstart', event => event.preventDefault());
+      gallery.addEventListener('pointerdown', event => {
+        if (!event.isPrimary || event.button !== 0) return;
+
+        gesture = { id: event.pointerId, x: event.clientX, y: event.clientY };
+        gallery.setPointerCapture(event.pointerId);
+        updateTimer();
+      });
+      gallery.addEventListener('pointerup', endGesture);
+      gallery.addEventListener('pointercancel', endGesture);
+      gallery.addEventListener('lostpointercapture', endGesture);
+      gallery.addEventListener('keydown', event => {
+        if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+
+        event.preventDefault();
+        showPhoto(event.key === 'ArrowRight' ? 1 : -1);
+        updateTimer();
+      });
+
+      document.addEventListener('visibilitychange', updateTimer);
+      reducedMotion.addEventListener('change', updateTimer);
+      updateTimer();
+    })();
   </script>
 </body>
 </html>
