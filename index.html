@@ -1221,12 +1221,32 @@ body {
     .showcase .scene { padding: 105px 50% calc(var(--bar-height, 64px) + 1rem) 5%; }
     .showcase .scene h1, .showcase .scene h2 { font-size: 5vw; }
   }
+  @media (min-width: 901px) {
+    :root { --frame: min(100vw, max(800px, 125vh)); }
+    .product-layer, .container {
+      width: 100%; max-width: var(--frame); margin-inline: auto;
+    }
+    .mast {
+      display: grid; grid-template-columns: 1fr auto 1fr;
+      gap: 0; padding-inline: 5vw;
+    }
+    .mast .brand { grid-column: 2; margin: 0; width: min(320px, calc(var(--frame) * .34)); }
+    .mast .shop { grid-column: 3; justify-self: end; white-space: nowrap; }
+    .scene { padding-inline: max(5%, 50% - var(--frame) * .45); grid-template-columns: minmax(0,1fr); }
+    .scene article { width: 48%; }
+    .scene h1, .scene h2 { font-size: min(6.5rem, calc(var(--frame) * .053)); }
+    .banner { left: max(5%, 50% - var(--frame) * .45); }
+    .product { right: 4%; width: 46%; }
+    .social-buttons .btn-about { min-width: 76px; justify-content: center; }
+    .social-buttons .btn-about { display: inline-flex; order: 1; background: #006564; }
+    .social-btn { padding-inline: 9px; }
+  }
 </style>
 </head>
 <body>
 <header class="mast">
 <a class="brand" href="#tiles"><img src="img/logo_bar.webp" width="800" height="120" alt="Metrogoods &amp; Keychain Hong Kong"></a>
-<a class="about-link" href="#about-us">About Us</a>
+
 <a class="shop" href="#shops"><span class="shop-zh">尋找零售點 </span>Find a Shop</a>
 </header>
 <div class="showcase">
